@@ -1,0 +1,64 @@
+    <div id="halaman-transaksi" class="halaman hidden">
+        <h1 class="halaman-judul">Transaksi Peminjaman</h1>
+
+        <div class="content-panel">
+            <div class="panel-header">
+                <h3>Form Peminjaman Buku</h3>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Anggota</label>
+                    <select id="select-anggota-pinjam">
+                        <option value="">-- Pilih Anggota --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Buku (Stok Tersedia)</label>
+                    <select id="select-buku-pinjam">
+                        <option value="">-- Pilih Buku --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Jatuh Tempo</label>
+                <input type="text" id="tampil-jatuh-tempo" readonly placeholder="Otomatis dihitung (7 hari)">
+            </div>
+            <button class="btn btn-primer" onclick="prossPinjamBuku()">Pinjam Buku</button>
+        </div>
+
+        <div class="content-panel">
+            <div class="panel-header">
+                <h3>Daftar Peminjaman</h3>
+                <div class="filter-tabs" id="filter-peminjaman">
+                    <button class="filter-tab aktif" onclick="ubahFilterPeminjaman('semua')">Semua</button>
+                    <button class="filter-tab" onclick="ubahFilterPeminjaman('dipinjam')">Dipinjam</button>
+                    <button class="filter-tab" onclick="ubahFilterPeminjaman('telat')">⚠ Telat</button>
+                    <button class="filter-tab" onclick="ubahFilterPeminjaman('dikembalikan')">Dikembalikan</button>
+                </div>
+            </div>
+            <div class="tabel-wrapper table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Buku</th>
+                            <th>Judul</th>
+                            <th>NIM</th>
+                            <th>Nama Anggota</th>
+                            <th>Tgl Pinjam</th>
+                            <th>Jatuh Tempo</th>
+                            <th>Tgl Kembali</th>
+                            <th>Denda</th>
+                            <th>Status</th>
+                            <th>Status Bayar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-peminjaman">
+                        <tr><td colspan="12" class="teks-kosong">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+

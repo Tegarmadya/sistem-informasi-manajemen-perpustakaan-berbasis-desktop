@@ -1,0 +1,33 @@
+    <div id="mhs-katalog" class="halaman hidden">
+        <h1 class="halaman-judul">Katalog Buku</h1>
+
+        <div class="content-panel" id="mhs-panel-filter-katalog">
+            <div class="mhs-info-box" id="mhs-katalog-info-box">
+                💡 <strong>Ingin meminjam?</strong> Sebutkan kode buku ke petugas perpustakaan.
+            </div>
+            <div class="mhs-katalog-toolbar">
+                <div class="form-group" style="flex:2; min-width:200px;">
+                    <label>Pencarian</label>
+                    <input type="text" id="mhs-katalog-cari" placeholder="Cari judul, penulis, atau kode buku..." oninput="onInputKatalogCari()">
+                </div>
+                <div class="form-group" style="flex:1; min-width:180px;">
+                    <label>Kategori</label>
+                    <select id="mhs-katalog-kategori" onchange="muatKatalogMahasiswa()">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:24px;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="mhs-katalog-sembunyi" onchange="muatKatalogMahasiswa()"> Sembunyikan yang stok habis
+                    </label>
+                </div>
+            </div>
+            <div id="mhs-katalog-counter" class="mhs-counter-teks">
+                Memuat buku...
+            </div>
+        </div>
+
+        <div id="mhs-katalog-grid" class="mhs-buku-grid">
+        </div>
+    </div>
+

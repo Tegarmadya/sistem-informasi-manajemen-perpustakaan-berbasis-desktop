@@ -1,0 +1,34 @@
+    <div id="halaman-anggota" class="halaman hidden">
+        <h1 class="halaman-judul">Data Anggota</h1>
+
+        <div class="content-panel">
+            <div class="panel-header">
+                <h3>Daftar Anggota</h3>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <div class="kotak-cari">
+                        <input type="text" id="input-cari-anggota" placeholder="Cari NIM atau nama..." onkeyup="cariDataAnggota()">
+                    </div>
+                    <button class="btn btn-primer" onclick="bukaMtambahAnggota()">+ Tambah Anggota</button>
+                </div>
+            </div>
+            <div class="tabel-wrapper table-wrapper">
+                <table id="tabel-anggota">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>No HP</th>
+                            <th>Foto</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-anggota">
+                        <tr><td colspan="6" class="teks-kosong">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+

@@ -1,0 +1,188 @@
+#app-wrapper {
+    width: 100%;
+    min-height: 100vh;
+}
+
+#sidebar {
+    width: var(--sidebar-lebar);
+    min-height: 100vh;
+    background: var(--gradien-sidebar);
+    color: var(--putih);
+    box-shadow: var(--bayangan-md);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 120;
+    transition: transform var(--durasi) ease, width var(--durasi) ease;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.3rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-logo {
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: var(--radius-sm);
+    background: var(--gradien-primer);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--putih);
+}
+
+.sidebar-brand {
+    min-width: 0;
+}
+
+.sidebar-header h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--putih);
+    line-height: 1.25;
+}
+
+.sidebar-header p {
+    font-size: 0.72rem;
+    color: var(--slate-300);
+    margin-top: 0.15rem;
+}
+
+.sidebar-nav {
+    padding: 0.9rem 0.7rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow-y: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.68rem 0.9rem;
+    cursor: pointer;
+    color: var(--slate-300);
+    font-size: 0.88rem;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    transition: background var(--durasi) ease, color var(--durasi) ease, transform var(--durasi) ease;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--putih);
+}
+
+.nav-item.aktif {
+    background: var(--gradien-primer);
+    color: var(--putih);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.nav-item .ikon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 110;
+}
+
+.sidebar-overlay.tampil {
+    display: block;
+}
+
+#topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    margin-left: var(--sidebar-lebar);
+    padding: 0.75rem clamp(1rem, 2vw, 2rem);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(0.6rem);
+    border-bottom: 1px solid var(--slate-200);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.btn-hamburger {
+    display: none;
+    margin-right: auto;
+    background: var(--putih);
+    border: 1px solid var(--slate-200);
+    color: var(--slate-800);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.55rem;
+    cursor: pointer;
+}
+
+#topbar-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--slate-800);
+    margin-right: auto;
+    min-width: 0;
+}
+
+#topbar-nama {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.topbar-badge {
+    background: var(--biru-muda);
+    color: var(--biru);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.18rem 0.6rem;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+}
+
+#konten-utama {
+    margin-left: var(--sidebar-lebar);
+    flex: 1;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 2rem);
+    scrollbar-gutter: stable;
+    transition: margin-left var(--durasi) ease;
+}
+
+.halaman-judul {
+    font-size: clamp(1.25rem, 1.5vw, 1.65rem);
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--slate-900);
+}
+

@@ -1,0 +1,37 @@
+    <div id="mhs-pinjaman" class="halaman hidden">
+        <h1 class="halaman-judul">Pinjaman Saya</h1>
+
+        <div class="content-panel" id="mhs-panel-pinjaman-saya">
+            <div class="panel-header">
+                <h3>Riwayat & Status Pinjaman</h3>
+                <div class="filter-tabs" id="mhs-filter-pinjaman">
+                    <button id="mhs-tab-pinjam-semua" class="filter-tab aktif" onclick="ubahFilterPinjamanSaya('')">Semua</button>
+                    <button id="mhs-tab-pinjam-aktif" class="filter-tab" onclick="ubahFilterPinjamanSaya('aktif')">Aktif</button>
+                    <button id="mhs-tab-pinjam-telat" class="filter-tab" onclick="ubahFilterPinjamanSaya('telat')">⚠ Telat</button>
+                    <button id="mhs-tab-pinjam-dikembalikan" class="filter-tab" onclick="ubahFilterPinjamanSaya('dikembalikan')">Dikembalikan</button>
+                </div>
+            </div>
+            <div class="tabel-wrapper table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Buku</th>
+                            <th>Judul</th>
+                            <th>Tgl Pinjam</th>
+                            <th>Jatuh Tempo</th>
+                            <th>Tgl Kembali</th>
+                            <th>Sisa Hari</th>
+                            <th>Denda</th>
+                            <th>Status</th>
+                            <th>Status Bayar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mhs-tbody-pinjaman">
+                        <tr><td colspan="10" class="teks-kosong">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+

@@ -1,0 +1,3 @@
+eel
+mysql-connector-python
+pandas

@@ -1,0 +1,79 @@
+    <div id="halaman-beranda" class="halaman hidden">
+        <h1 class="halaman-judul">Beranda</h1>
+
+        <div id="mhs-banner-gradasi" class="mhs-banner-gradasi">
+            <div class="mhs-banner-konten">
+                <h2 id="mhs-banner-sapaan">Halo, -</h2>
+                <p id="mhs-banner-nim" class="mhs-banner-sub">NIM: -</p>
+                <div id="mhs-banner-status" class="mhs-banner-status-teks">-</div>
+            </div>
+        </div>
+
+        <div id="mhs-banner-peringatan" class="mhs-alert-merah hidden">
+            <span class="mhs-alert-ikon">⚠️</span>
+            <div class="mhs-alert-teks">
+                <strong>Pemberitahuan Peminjaman & Denda:</strong>
+                <p id="mhs-peringatan-pesan">Mohon segera menyelesaikan denda di perpustakaan. Peminjaman baru ditolak sampai lunas.</p>
+            </div>
+        </div>
+
+        <div class="kartu-grid" id="mhs-grid-stat">
+            <div class="kartu-stat" id="mhs-kartu-hutang">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-dompet"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="mhs-stat-hutang">-</h3>
+                    <p>Total Hutang</p>
+                </div>
+            </div>
+            <div class="kartu-stat" id="mhs-kartu-aktif">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-pinjaman"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="mhs-stat-aktif">-</h3>
+                    <p>Pinjaman Aktif</p>
+                    <div class="mhs-progres-bar-bg">
+                        <div id="mhs-stat-progres" class="mhs-progres-bar-isi"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="kartu-stat" id="mhs-kartu-telat">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-peringatan"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="mhs-stat-telat">-</h3>
+                    <p>Sedang Telat</p>
+                </div>
+            </div>
+            <div class="kartu-stat" id="mhs-kartu-jatuh-tempo">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-kalender"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="mhs-stat-jatuh-tempo">-</h3>
+                    <p>Jatuh Tempo Terdekat</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-panel" id="mhs-panel-pinjam">
+            <div class="panel-header">
+                <h3>Sedang Kamu Pinjam</h3>
+            </div>
+            <div id="mhs-sedang-pinjam-list" class="mhs-kartu-kecil-grid">
+            </div>
+        </div>
+
+        <div class="content-panel" id="mhs-panel-kategori">
+            <div class="panel-header">
+                <h3>Kategori Buku</h3>
+            </div>
+            <div id="mhs-kategori-chips" class="mhs-chips-wrapper">
+            </div>
+        </div>
+
+        <div class="content-panel" id="mhs-panel-rak">
+            <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>Buku Tersedia</h3>
+                <button id="mhs-btn-lihat-katalog" class="btn btn-sekunder" onclick="bukaHalaman('mhs-katalog')">Lihat semua katalog →</button>
+            </div>
+            <div id="mhs-rak-buku-list" class="mhs-rak-horizontal">
+            </div>
+        </div>
+    </div>
+

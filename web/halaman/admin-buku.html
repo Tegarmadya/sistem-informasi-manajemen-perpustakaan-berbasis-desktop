@@ -1,0 +1,60 @@
+    <div id="halaman-buku" class="halaman hidden">
+        <h1 class="halaman-judul">Data Buku</h1>
+
+        <div class="content-panel">
+            <div class="panel-header">
+                <h3>Daftar Buku</h3>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <div class="kotak-cari">
+                        <input type="text" id="input-cari-buku" placeholder="Cari judul, penulis, kode..." onkeyup="cariDataBuku()">
+                    </div>
+                    <button class="btn btn-primer" onclick="bukaMtambahBuku()" data-role="admin">+ Tambah Buku</button>
+                </div>
+            </div>
+            <div class="tabel-wrapper table-wrapper">
+                <table id="tabel-buku">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode</th>
+                            <th>Judul</th>
+                            <th>Penulis</th>
+                            <th>Kategori</th>
+                            <th>Tahun</th>
+                            <th>Stok</th>
+                            <th>Cover</th>
+                            <th class="col-aksi-admin" data-role="admin">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-buku">
+                        <tr><td colspan="9" class="teks-kosong">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-panel" data-role="admin">
+            <div class="panel-header">
+                <h3>Import / Export Data</h3>
+            </div>
+            <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
+                <div>
+                    <p style="font-size:13px; font-weight:600; margin-bottom:8px;">Import Buku dari CSV</p>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <button class="btn btn-sekunder" onclick="unduhTemplatCSV()">⬇ Template CSV</button>
+                        <button class="btn btn-primer" onclick="document.getElementById('input-file-csv').click()">📂 Pilih File CSV</button>
+                        <input type="file" id="input-file-csv" accept=".csv" style="display:none" onchange="imporCSVBuku(this)">
+                    </div>
+                    <div id="laporan-import" style="margin-top:12px; display:none;">
+                        <p id="ringkasan-import" style="font-size:13px; font-weight:600; margin-bottom:6px;"></p>
+                        <div id="detail-import" style="font-size:12px; color:#64748b; max-height:150px; overflow-y:auto; background:#f8fafc; padding:8px; border-radius:6px; border:1px solid #e2e8f0;"></div>
+                    </div>
+                </div>
+                <div style="border-left:1px solid #e2e8f0; padding-left:24px;">
+                    <p style="font-size:13px; font-weight:600; margin-bottom:8px;">Export Riwayat Peminjaman</p>
+                    <button class="btn btn-primer" onclick="eksporCSVPeminjaman()">⬆ Export CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+

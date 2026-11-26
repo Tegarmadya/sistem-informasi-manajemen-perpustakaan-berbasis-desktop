@@ -1,0 +1,47 @@
+<!-- ======= MODAL TAMBAH/EDIT BUKU ======= --><div id="modal-buku" class="modal-overlay">
+    <div class="modal-box">
+        <h3 id="modal-buku-judul">Tambah Buku</h3>
+        <input type="hidden" id="buku-id">
+        <div class="form-group">
+            <label>Judul <span style="color:red">*</span></label>
+            <input type="text" id="buku-judul" placeholder="Judul buku">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Penulis <span style="color:red">*</span></label>
+                <input type="text" id="buku-penulis" placeholder="Nama penulis">
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <input type="text" id="buku-kategori" placeholder="Contoh: Pemrograman">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tahun Terbit</label>
+                <input type="number" id="buku-tahun" placeholder="Contoh: 2022" min="1900">
+            </div>
+            <div class="form-group">
+                <label>Stok <span style="color:red">*</span></label>
+                <input type="number" id="buku-stok" placeholder="Jumlah stok" min="0" value="0">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Cover Buku</label>
+            <div class="area-preview">
+                <img id="preview-cover-buku" class="img-preview" alt="" style="display:none;">
+                <div id="placeholder-cover" class="img-placeholder">📷 Belum ada cover</div>
+            </div>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-sekunder" onclick="document.getElementById('input-file-cover').click()">📷 Pilih Gambar</button>
+                <input type="file" id="input-file-cover" accept=".jpg,.jpeg,.png" style="display:none" onchange="previewCoverBuku(this)">
+                <span id="nama-file-cover" style="font-size:12px; color:#64748b;"></span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-sekunder" onclick="tutupModal('modal-buku')">Batal</button>
+            <button class="btn btn-primer" onclick="simpanBuku()">Simpan</button>
+        </div>
+    </div>
+</div>
+

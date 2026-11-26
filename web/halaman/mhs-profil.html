@@ -1,0 +1,71 @@
+    <div id="halaman-mhs-profil" class="halaman hidden">
+        <h1 class="halaman-judul">Profil Saya</h1>
+        <div class="mhs-profil-grid">
+            <div class="panel mhs-profil-kartu">
+                <div class="mhs-profil-header">
+                    <div id="mhs-profil-avatar" class="mhs-profil-avatar"></div>
+                    <div class="mhs-profil-identitas">
+                        <h2 id="mhs-profil-nama">-</h2>
+                        <p id="mhs-profil-nim">NIM: -</p>
+                        <p id="mhs-profil-email-teks">Email: -</p>
+                        <p id="mhs-profil-hp-teks">No. HP: -</p>
+                    </div>
+                </div>
+                <div class="mhs-profil-foto-aksi">
+                    <input type="file" id="mhs-input-foto" accept=".jpg,.jpeg,.png" style="display:none" onchange="pilihFotoProfilSaya(event)">
+                    <button type="button" class="btn btn-sekunder" onclick="document.getElementById('mhs-input-foto').click()">Ganti Foto Profil</button>
+                    <span id="mhs-nama-file-foto" class="teks-bantu"></span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Edit Profil</h3>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="mhs-edit-email" placeholder="Masukkan email">
+                </div>
+                <div class="form-group">
+                    <label>No. HP (10-13 digit)</label>
+                    <input type="text" id="mhs-edit-nohp" placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primer" onclick="simpanProfilSaya()">Simpan Profil</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Ganti Password</h3>
+                <div class="form-group">
+                    <label>Verifikasi 1: Password Lama <span style="color:red">*</span></label>
+                    <div class="input-password">
+                        <input type="password" id="mhs-pass-lama" placeholder="Masukkan password lama">
+                        <button type="button" class="tombol-mata" data-target="mhs-pass-lama" aria-label="Tampilkan password" tabindex="-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password Baru <span style="color:red">*</span></label>
+                    <div class="input-password">
+                        <input type="password" id="mhs-pass-baru" placeholder="Minimal 6 karakter">
+                        <button type="button" class="tombol-mata" data-target="mhs-pass-baru" aria-label="Tampilkan password" tabindex="-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Verifikasi 2: Konfirmasi Password Baru <span style="color:red">*</span></label>
+                    <div class="input-password">
+                        <input type="password" id="mhs-pass-konfirmasi" placeholder="Ulangi password baru">
+                        <button type="button" class="tombol-mata" data-target="mhs-pass-konfirmasi" aria-label="Tampilkan password" tabindex="-1">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primer" onclick="simpanPasswordMahasiswa()">Ubah Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+

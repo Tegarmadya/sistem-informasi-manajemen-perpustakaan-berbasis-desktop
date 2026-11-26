@@ -1,0 +1,57 @@
+    <div id="halaman-dashboard" class="halaman hidden">
+        <h1 class="halaman-judul">Dashboard</h1>
+
+        <div class="kartu-grid" id="kartu-statistik">
+            <div class="kartu-stat">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-buku"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="stat-buku">-</h3>
+                    <p>Total Buku</p>
+                </div>
+            </div>
+            <div class="kartu-stat">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-anggota"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="stat-anggota">-</h3>
+                    <p>Total Anggota</p>
+                </div>
+            </div>
+            <div class="kartu-stat">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-transaksi"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="stat-dipinjam">-</h3>
+                    <p>Sedang Dipinjam</p>
+                </div>
+            </div>
+            <div class="kartu-stat">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-peringatan"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="stat-telat">-</h3>
+                    <p>Telat Kembali</p>
+                </div>
+            </div>
+            <div class="kartu-stat">
+                <div class="ikon-kartu"><svg class="ikon-svg"><use href="#icon-dompet"></use></svg></div>
+                <div class="info-kartu">
+                    <h3 id="stat-denda">-</h3>
+                    <p>Total Denda</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grafik-grid">
+            <div class="grafik-panel grafik-penuh">
+                <h3>Peminjaman per Bulan (6 Bulan Terakhir)</h3>
+                <div class="grafik-kontainer"><canvas id="grafikBulan"></canvas></div>
+            </div>
+            <div class="grafik-panel">
+                <h3>5 Buku Terpopuler</h3>
+                <div class="grafik-kontainer"><canvas id="grafikPopuler"></canvas></div>
+            </div>
+            <div class="grafik-panel">
+                <h3>Komposisi Kategori</h3>
+                <div class="grafik-kontainer"><canvas id="grafikKategori"></canvas></div>
+            </div>
+        </div>
+    </div>
+

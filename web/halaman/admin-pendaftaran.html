@@ -1,0 +1,29 @@
+    <div id="halaman-pending" class="halaman hidden">
+        <h1 class="halaman-judul">Verifikasi Pendaftaran Akun Mahasiswa</h1>
+        <div class="panel">
+            <div class="toolbar">
+                <span class="teks-bantu">Daftar pengajuan akun mahasiswa baru yang menunggu persetujuan admin.</span>
+                <button class="btn btn-sekunder" onclick="muatDataPending()">Muat Ulang</button>
+            </div>
+            <div class="tabel-wrapper table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>No. HP</th>
+                            <th>Tgl Daftar</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-pending">
+                        <tr><td colspan="8" class="teks-kosong">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+

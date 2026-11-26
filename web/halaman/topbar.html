@@ -1,0 +1,13 @@
+<div id="topbar">
+    <button type="button" class="btn-hamburger" onclick="toggleSidebar()" aria-label="Buka menu">
+        <svg class="ikon-svg"><use href="#icon-menu"></use></svg>
+    </button>
+    <div id="topbar-info">
+        <span id="topbar-nama"></span>
+        <span id="topbar-role" class="topbar-badge"></span>
+    </div>
+    <button class="btn btn-sekunder" data-role="admin" onclick="bukaModalGantiPassword()">Ganti Password</button>
+    <button class="btn btn-sekunder" data-role="mahasiswa" onclick="bukaHalaman('mhs-profil')">Profil</button>
+    <button class="btn btn-sekunder" onclick="prosesLogout()">Keluar</button>
+</div>
+
