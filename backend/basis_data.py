@@ -1,14 +1,19 @@
 import mysql.connector
 from mysql.connector import Error
+import mysql.connector.plugins.mysql_native_password
+import mysql.connector.plugins.caching_sha2_password
+import mysql.connector.locales.eng.client_error
 from backend.konfigurasi import PASSWORD_AWAL
 from backend.keamanan import buat_hash
 
 def koneksi_db():
     return mysql.connector.connect(
-        host="localhost",
+        host="127.0.0.1",
+        port=3306,
         user="root",
         password="",
-        database="db_perpustakaan"
+        database="db_perpustakaan",
+        use_pure=True
     )
 
 

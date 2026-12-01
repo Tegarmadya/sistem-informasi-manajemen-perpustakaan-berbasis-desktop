@@ -74,6 +74,20 @@
     }
 }
 
+@media (max-width: 480px) {
+    .mhs-katalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        position: static;
+    }
+    .mhs-katalog-toolbar select {
+        flex: 1 1 auto;
+    }
+    .mhs-buku-grid {
+        grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

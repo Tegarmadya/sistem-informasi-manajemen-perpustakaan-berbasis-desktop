@@ -260,25 +260,48 @@ tbody tr:hover {
     white-space: nowrap;
 }
 
-.badge-hijau {
+.badge-biru,
+.badge-dipinjam {
+    background: var(--biru-muda);
+    color: var(--biru-gelap);
+}
+
+.badge-hijau,
+.badge-dikembalikan {
     background: var(--hijau-muda);
     color: #15803d;
 }
 
-.badge-merah {
+.badge-merah,
+.badge-telat {
     background: var(--merah-muda);
     color: #b91c1c;
 }
 
-.badge-kuning,
-.badge-warning {
-    background: var(--kuning-muda);
-    color: #b45309;
+.content-panel {
+    background: var(--putih);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--bayangan);
+    border: 1px solid var(--slate-200);
+    margin-bottom: var(--jarak-md);
+    min-width: 0;
 }
 
-.badge-biru {
-    background: var(--biru-muda);
-    color: var(--biru-gelap);
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.field-error {
+    color: var(--merah);
+    font-size: 0.78rem;
+    margin-top: 0.25rem;
+    display: block;
 }
 
 .form-grid {

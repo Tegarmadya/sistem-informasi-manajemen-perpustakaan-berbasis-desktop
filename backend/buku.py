@@ -123,6 +123,21 @@ def get_katalog_buku(kata_kunci="", kategori="", sembunyikan_habis=False, batas=
             koneksi.close()
 
 
+def normalisasi_teks_kategori(kategori_raw):
+    teks = " ".join(str(kategori_raw or "").split())
+    if len(teks) == 0:
+        return False, "Kategori wajib diisi", None
+    if len(teks) > 50:
+        return False, "Kategori maksimal 50 karakter", None
+    return True, "", teks
+
+
+def cocokan_kategori_db(cursor, kategori_bersih):
+    cursor.execute("SELECT kategori FROM buku WHERE LOWER(kategori) = LOWER(%s) LIMIT 1", (kategori_bersih,))
+    row = cursor.fetchone()
+    return row[0] if row else kategori_bersih
+
+
 @eel.expose
 def get_daftar_kategori():
     if not cek_role("admin", "mahasiswa"):
@@ -139,7 +154,7 @@ def get_daftar_kategori():
             FROM buku
             WHERE kategori IS NOT NULL AND kategori != ''
             GROUP BY kategori
-            ORDER BY kategori ASC
+            ORDER BY LOWER(kategori) ASC
         """
         cursor.execute(query)
         rows = cursor.fetchall()
@@ -164,14 +179,18 @@ def get_daftar_kategori():
 def tambah_buku(judul, penulis, kategori, tahun_terbit, stok):
     if not cek_role("admin"):
         return {"status": False, "pesan": "Akses ditolak", "data": None}
+    ok_kat, pesan_kat, kat_bersih = normalisasi_teks_kategori(kategori)
+    if not ok_kat:
+        return {"status": False, "pesan": pesan_kat, "data": None}
     koneksi = None
     cursor = None
     try:
         koneksi = koneksi_db()
         cursor = koneksi.cursor()
         koneksi.start_transaction()
+        kat_final = cocokan_kategori_db(cursor, kat_bersih)
         query_insert = "INSERT INTO buku (judul, penulis, kategori, tahun_terbit, stok) VALUES (%s, %s, %s, %s, %s)"
-        cursor.execute(query_insert, (judul, penulis, kategori, tahun_terbit, stok))
+        cursor.execute(query_insert, (judul, penulis, kat_final, tahun_terbit, stok))
         id_baru = cursor.lastrowid
         query_kode = "UPDATE buku SET kode_buku = CONCAT('BK', LPAD(id, 3, '0')) WHERE id = %s"
         cursor.execute(query_kode, (id_baru,))
@@ -194,13 +213,17 @@ def tambah_buku(judul, penulis, kategori, tahun_terbit, stok):
 def ubah_buku(id, judul, penulis, kategori, tahun_terbit, stok):
     if not cek_role("admin"):
         return {"status": False, "pesan": "Akses ditolak", "data": None}
+    ok_kat, pesan_kat, kat_bersih = normalisasi_teks_kategori(kategori)
+    if not ok_kat:
+        return {"status": False, "pesan": pesan_kat, "data": None}
     koneksi = None
     cursor = None
     try:
         koneksi = koneksi_db()
         cursor = koneksi.cursor()
+        kat_final = cocokan_kategori_db(cursor, kat_bersih)
         query = "UPDATE buku SET judul=%s, penulis=%s, kategori=%s, tahun_terbit=%s, stok=%s WHERE id=%s"
-        cursor.execute(query, (judul, penulis, kategori, tahun_terbit, stok, id))
+        cursor.execute(query, (judul, penulis, kat_final, tahun_terbit, stok, id))
         koneksi.commit()
         return {"status": True, "pesan": "Buku berhasil diperbarui", "data": None}
     except Error as e:

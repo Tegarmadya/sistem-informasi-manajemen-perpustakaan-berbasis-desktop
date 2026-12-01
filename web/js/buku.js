@@ -105,14 +105,80 @@ function cariDataBuku() {
     muatDataBuku(kata);
 }
 
-function bukaMtambahBuku() {
+async function muatPilihanKategoriBuku(nilaiTerpilih) {
+    const sel = document.getElementById("buku-kategori");
+    if (!sel) return;
+    sel.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+    try {
+        const res = await eel.get_daftar_kategori()();
+        const daftar = (res && res.status && Array.isArray(res.data)) ? res.data : [];
+        let ada = false;
+        daftar.forEach(function(item) {
+            const opt = document.createElement("option");
+            opt.value = item.kategori;
+            opt.textContent = item.kategori;
+            sel.appendChild(opt);
+            if (nilaiTerpilih && item.kategori.toLowerCase() === String(nilaiTerpilih).toLowerCase()) {
+                ada = item.kategori;
+            }
+        });
+        if (nilaiTerpilih && !ada) {
+            const optExtra = document.createElement("option");
+            optExtra.value = nilaiTerpilih;
+            optExtra.textContent = nilaiTerpilih;
+            sel.appendChild(optExtra);
+            ada = nilaiTerpilih;
+        }
+        const optBaru = document.createElement("option");
+        optBaru.value = "__baru__";
+        optBaru.textContent = "+ Kategori baru...";
+        sel.appendChild(optBaru);
+        sel.value = ada || "";
+    } catch (e) {
+        const optBaru = document.createElement("option");
+        optBaru.value = "__baru__";
+        optBaru.textContent = "+ Kategori baru...";
+        sel.appendChild(optBaru);
+    }
+}
+
+function onUbahPilihKategoriBuku() {
+    const sel = document.getElementById("buku-kategori");
+    const wrap = document.getElementById("wrap-buku-kategori-baru");
+    const inp = document.getElementById("buku-kategori-baru");
+    const err = document.getElementById("buku-kategori-error");
+    if (err) {
+        err.textContent = "";
+        err.classList.add("hidden");
+    }
+    if (!sel || !wrap) return;
+    if (sel.value === "__baru__") {
+        wrap.classList.remove("hidden");
+        if (ANIMASI_AKTIF && typeof anime !== "undefined") {
+            try {
+                anime.remove(wrap);
+                anime({ targets: wrap, translateY: [-6, 0], opacity: [0, 1], duration: 220, easing: "easeOutCubic" });
+            } catch (e) {}
+        }
+        if (inp) inp.focus();
+    } else {
+        wrap.classList.add("hidden");
+        if (inp) inp.value = "";
+    }
+}
+
+async function bukaMtambahBuku() {
     document.getElementById("modal-buku-judul").textContent = "Tambah Buku";
     document.getElementById("buku-id").value = "";
     document.getElementById("buku-judul").value = "";
     document.getElementById("buku-penulis").value = "";
-    document.getElementById("buku-kategori").value = "";
     document.getElementById("buku-tahun").value = "";
     document.getElementById("buku-stok").value = "0";
+    document.getElementById("wrap-buku-kategori-baru").classList.add("hidden");
+    document.getElementById("buku-kategori-baru").value = "";
+    const errKat = document.getElementById("buku-kategori-error");
+    if (errKat) { errKat.textContent = ""; errKat.classList.add("hidden"); }
+    await muatPilihanKategoriBuku("");
     coverBukuBaru = null;
     document.getElementById("preview-cover-buku").style.display = "none";
     document.getElementById("preview-cover-buku").src = "";
@@ -128,9 +194,13 @@ async function bukaMEditBuku(buku) {
     document.getElementById("buku-id").value = buku.id;
     document.getElementById("buku-judul").value = buku.judul;
     document.getElementById("buku-penulis").value = buku.penulis;
-    document.getElementById("buku-kategori").value = buku.kategori || "";
     document.getElementById("buku-tahun").value = buku.tahun_terbit || "";
     document.getElementById("buku-stok").value = buku.stok;
+    document.getElementById("wrap-buku-kategori-baru").classList.add("hidden");
+    document.getElementById("buku-kategori-baru").value = "";
+    const errKat = document.getElementById("buku-kategori-error");
+    if (errKat) { errKat.textContent = ""; errKat.classList.add("hidden"); }
+    await muatPilihanKategoriBuku(buku.kategori || "");
     coverBukuBaru = null;
     document.getElementById("nama-file-cover").textContent = "";
     document.getElementById("input-file-cover").value = "";
@@ -156,12 +226,23 @@ async function simpanBuku() {
     const id = document.getElementById("buku-id").value;
     const judul = document.getElementById("buku-judul").value.trim();
     const penulis = document.getElementById("buku-penulis").value.trim();
-    const kategori = document.getElementById("buku-kategori").value.trim();
+    const selKat = document.getElementById("buku-kategori").value;
+    const kategoriRaw = selKat === "__baru__" ? document.getElementById("buku-kategori-baru").value : selKat;
+    const kategori = kategoriRaw.replace(/\s+/g, " ").trim();
+    const errKat = document.getElementById("buku-kategori-error");
+    if (errKat) { errKat.textContent = ""; errKat.classList.add("hidden"); }
     const tahun = document.getElementById("buku-tahun").value.trim();
     const stok = document.getElementById("buku-stok").value.trim();
 
     if (!judul || !penulis) {
         alert("Judul dan Penulis wajib diisi!");
+        return;
+    }
+    if (!kategori || kategori.length > 50) {
+        if (errKat) {
+            errKat.textContent = !kategori ? "Kategori wajib dipilih atau diisi (1-50 karakter)" : "Kategori maksimal 50 karakter";
+            errKat.classList.remove("hidden");
+        }
         return;
     }
     if (stok === "" || isNaN(stok) || parseInt(stok) < 0 || !Number.isInteger(parseFloat(stok))) {

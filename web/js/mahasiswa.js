@@ -195,7 +195,7 @@ function onInputKatalogCari() {
     clearTimeout(debounceKatalogTimer);
     debounceKatalogTimer = setTimeout(function() {
         muatKatalogMahasiswa();
-    }, 300);
+    }, 250);
 }
 
 async function muatKatalogMahasiswa() {
@@ -277,12 +277,12 @@ async function muatKatalogMahasiswa() {
         const badge = document.createElement("span");
         if (buku.stok > 0) {
             badge.className = "badge badge-dikembalikan";
-            badge.textContent = "Tersedia - stok " + buku.stok;
+            badge.textContent = "Tersedia \u00b7 stok " + buku.stok;
         } else {
             badge.className = "badge badge-telat";
-            let txt = "Stok Habis";
+            let txt = "Habis";
             if (buku.tersedia_lagi_sekitar) {
-                txt += " (Perkiraan tersedia: " + buku.tersedia_lagi_sekitar + ")";
+                txt += " (Tersedia ~" + buku.tersedia_lagi_sekitar + ")";
             }
             badge.textContent = txt;
         }
@@ -295,10 +295,7 @@ async function muatKatalogMahasiswa() {
         kartu.appendChild(badge);
         grid.appendChild(kartu);
     });
-    if (!kata && !kat && !sembunyi && !sudahRenderPertama.katalog) {
-        sudahRenderPertama.katalog = true;
-        animasi.masukDaftar(grid.querySelectorAll(".mhs-buku-kartu"));
-    }
+    animasi.masukDaftar(grid.querySelectorAll(".mhs-buku-kartu"));
 }
 
 function ubahFilterPinjamanSaya(filter) {

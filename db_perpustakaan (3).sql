@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 26, 2026 at 11:54 PM
+-- Generation Time: Dec 02, 2026 at 12:48 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -107,7 +107,7 @@ CREATE TABLE `buku` (
 --
 
 INSERT INTO `buku` (`id`, `kode_buku`, `judul`, `penulis`, `kategori`, `tahun_terbit`, `stok`, `cover`) VALUES
-(1, 'BK001', 'Pemrograman Python Dasar', 'Budi Santoso', 'Pemrograman', 2021, 3, NULL),
+(1, 'BK001', 'Eula', 'Madya', 'Novel', 2022, 10, 'buku_1.jpg'),
 (2, 'BK002', 'Basis Data MySQL', 'Sari Dewi', 'Database', 2020, 2, NULL),
 (3, 'BK003', 'Jaringan Komputer', 'Ahmad Fauzi', 'Jaringan', 2019, 4, NULL),
 (4, 'BK004', 'Algoritma dan Struktur Data', 'Rina Marlina', 'Pemrograman', 2022, 2, NULL),
@@ -117,7 +117,8 @@ INSERT INTO `buku` (`id`, `kode_buku`, `judul`, `penulis`, `kategori`, `tahun_te
 (8, 'BK008', 'Kecerdasan Buatan', 'Mega Pratiwi', 'AI', 2023, 4, NULL),
 (9, 'BK009', 'Keamanan Jaringan', 'Rizky Aditya', 'Jaringan', 2021, 2, NULL),
 (10, 'BK010', 'Manajemen Proyek IT', 'Suci Handayani', 'Manajemen', 2020, 3, NULL),
-(11, 'BK011', 'kabuk', 'awwa', 'wwa', 2021, 4, NULL);
+(11, 'BK011', 'kabuk', 'awwa', 'wwa', 2021, 4, NULL),
+(12, 'BK012', 'Friend', 'doom', 'Novel', 2019, 12, 'buku_12.jpg');
 
 -- --------------------------------------------------------
 

@@ -12,8 +12,15 @@
                 <input type="text" id="buku-penulis" placeholder="Nama penulis">
             </div>
             <div class="form-group">
-                <label>Kategori</label>
-                <input type="text" id="buku-kategori" placeholder="Contoh: Pemrograman">
+                <label>Kategori <span style="color:red">*</span></label>
+                <select id="buku-kategori" onchange="onUbahPilihKategoriBuku()">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="__baru__">+ Kategori baru...</option>
+                </select>
+                <div id="wrap-buku-kategori-baru" class="hidden" style="margin-top:0.45rem;">
+                    <input type="text" id="buku-kategori-baru" maxlength="50" placeholder="Masukkan nama kategori baru">
+                </div>
+                <span id="buku-kategori-error" class="field-error hidden"></span>
             </div>
         </div>
         <div class="form-row">
