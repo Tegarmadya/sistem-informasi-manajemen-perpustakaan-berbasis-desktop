@@ -8,5 +8,4 @@ dist/
 uploads/*
 !uploads/.gitkeep
 *.log
-README.md
 index_backup.html
